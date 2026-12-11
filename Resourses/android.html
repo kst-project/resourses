@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: #FFFFFF;
+  background: #101D32;
+}
+
+body {
+  padding: 10px 49px 43px 10px;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.caption {
+  color: #80BFFF;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.day {
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+.clock {
+  color: #80BFFF;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  background: #172A40;
+  border-radius: 9px;
+  padding: 7px 9px;
+  min-height: 0;
+}
+
+.lesson.current {
+  background: #285C89;
+  outline: 1px solid #80BFFF;
+}
+
+.lesson.next {
+  background: #203B58;
+}
+
+.lesson.finished {
+  opacity: 0.48;
+}
+
+.lesson-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.subject {
+  font-size: 12px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher {
+  color: #A9BDD1;
+  font-size: 9px;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.time {
+  color: #80BFFF;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.room {
+  color: #A9BDD1;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.status {
+  color: #80BFFF;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.message {
+  margin-top: auto;
+  margin-bottom: auto;
+  text-align: center;
+  color: #A9BDD1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.small .day {
+  font-size: 15px;
+}
+
+.small .clock {
+  font-size: 12px;
+}
+
+.small .lesson {
+  padding: 9px;
+}
+
+.small .subject {
+  font-size: 14px;
+  white-space: normal;
+}
+
+.small .teacher {
+  font-size: 9px;
+  white-space: normal;
+}
+
+.small .time {
+  font-size: 11px;
+}
+
+.medium .lesson {
+  padding: 5px 8px;
+}
+
+.medium .subject {
+  font-size: 11px;
+}
+
+.medium .teacher {
+  display: none;
+}
+
+.medium .lesson-list {
+  gap: 4px;
+}
+
+.large .lesson-list {
+  flex: 1;
+}
+
+.large .lesson {
+  flex: 1;
+}
+
+.large .subject {
+  font-size: 11px;
+}
+
+.large .teacher {
+  font-size: 8px;
+}
+
+.large .time,
+.large .room {
+  font-size: 9px;
+}
+
+@media (max-height: 155px) {
+  #app {
+    gap: 4px;
+  }
+
+  .header .day {
+    font-size: 14px;
+  }
+
+  .lesson {
+    padding: 4px 7px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+  <div class="header">
+    <div>
+      <div class="caption">ШКОЛЬНОЕ РАСПИСАНИЕ</div>
+      <div class="day" id="day">Загрузка...</div>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+
+  <div class="lesson-list" id="lessons"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const TIME_ZONE = "Europe/Kaliningrad";
+
+const DAYS = [
+  "Понедельник",
+  "Вторник",
+  "Среда",
+  "Четверг",
+  "Пятница",
+  "Суббота",
+  "Воскресенье"
+];
+
+// [начало, конец, предмет, учитель, кабинет]
+
+const SCHEDULE = {
+  0: [
+    ["12:30","13:10","Информатика","Юлиана Евгеньевна / Людмила Александровна","3-77 / 3-50"],
+    ["13:30","14:10","География","Евгений Геннадьевич","2-63"],
+    ["14:30","15:10","Русский язык","Татьяна Юрьевна","1-75"],
+    ["15:20","16:00","Литература","Татьяна Юрьевна","1-75"],
+    ["16:20","17:00","Алгебра","Валерия Христофоровна","2-60"],
+    ["17:10","17:50","Геометрия","Валерия Христофоровна","2-60"],
+    ["18:00","18:40","Английский язык","Карина Викторовна / Анна Сергеевна","2-95 / 3-61"]
+  ],
+
+  1: [
+    ["12:30","13:10","Разговоры о важном","Елена Викторовна","Лаб. Био"],
+    ["13:30","14:10","Геометрия","Валерия Христофоровна","2-60"],
+    ["14:30","15:10","Русский язык","Татьяна Юрьевна","1-75"],
+    ["15:20","16:00","Литература","Татьяна Юрьевна","1-75"],
+    ["16:20","17:00","Английский язык","Карина Викторовна / Анна Сергеевна","2-95 / 3-61"],
+    ["17:10","17:50","Вероятность и статистика","Валерия Христофоровна","2-60"],
+    ["18:00","18:40","Физика","Ольга Геннадьевна","3-75"]
+  ],
+
+  2: [
+    ["12:30","13:10","-","-","-"],
+    ["13:30","14:10","История","Антон Сергеевич","2-62"],
+    ["14:30","15:10","Русский язык","Татьяна Юрьевна","1-75"],
+    ["15:20","16:00","Алгебра","Валерия Христофоровна","2-60"],
+    ["16:20","17:00","Физика","Ольга Геннадьевна","3-75"],
+    ["17:10","17:50","ИЗО","Софья Сергеевна","1-126"],
+    ["18:00","18:40","Музыка","Любовь Ивановна","3-54"]
+  ],
+
+  3: [
+    ["12:30","13:10","История","Антон Сергеевич","3-66"],
+    ["13:30","14:10","Информатика КВ","Юлиана Евгеньевна / Людмила Александровна","3-77 / 3-50"],
+    ["14:30","15:10","Физкультура","Геннадий Александрович","—"],
+    ["15:20","16:00","Физкультура","Геннадий Александрович","—"],
+    ["16:20","17:00","География","Евгений Геннадьевич","—"],
+    ["17:10","17:50","Биология КВ","Светлана Константиновна","—"],
+    ["18:00","18:40","Биология","Светлана Константиновна","—"]
+  ],
+
+  4: [
+    ["12:30","13:10","Россия - мои горизонты","Елена Викторовна","Лаб. Био"],
+    ["13:30","14:10","Русский язык","Татьяна Юрьевна","1-75"],
+    ["14:30","15:10","Труды","Сергей Витальевич / Татьяна Анатольевна","1-127 / 1-125"],
+    ["15:20","16:00","Труды","Сергей Витальевич / Татьяна Анатольевна","1-127 / 1-125"],
+    ["16:20","17:00","История","Антон Сергеевич","2-109"],
+    ["17:10","17:50","Английский язык","Карина Викторовна / Анна Сергеевна","2-95 / 3-61"],
+    ["18:00","18:40","Алгебра","Валерия Христофоровна","2-60"]
+  ]
+};
+
+function getTime() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TIME_ZONE,
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const get = type => parts.find(p => p.type === type).value;
+
+  const dayNumbers = {
+    Mon: 0, Tue: 1, Wed: 2,
+    Thu: 3, Fri: 4, Sat: 5, Sun: 6
+  };
+
+  return {
+    day: dayNumbers[get("weekday")],
+    hour: Number(get("hour")),
+    minute: Number(get("minute")),
+    time: get("hour") + ":" + get("minute")
+  };
+}
+
+function toMinutes(value) {
+  const [h, m] = value.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function getState(lesson, currentMinutes) {
+  const start = toMinutes(lesson[0]);
+  const end = toMinutes(lesson[1]);
+
+  if (currentMinutes >= start && currentMinutes < end) {
+    return "current";
+  }
+
+  if (currentMinutes < start) {
+    return "next";
+  }
+
+  return "finished";
+}
+
+function makeLesson(lesson, state) {
+  const item = document.createElement("div");
+  item.className = "lesson " + state;
+
+  const info = document.createElement("div");
+  info.className = "lesson-info";
+
+  const subject = document.createElement("div");
+  subject.className = "subject";
+  subject.textContent = lesson[2];
+
+  const teacher = document.createElement("div");
+  teacher.className = "teacher";
+  teacher.textContent = lesson[3];
+
+  info.append(subject, teacher);
+
+  const right = document.createElement("div");
+  right.className = "lesson-right";
+
+  const time = document.createElement("div");
+  time.className = "time";
+  time.textContent = lesson[0] + "–" + lesson[1];
+
+  const room = document.createElement("div");
+  room.className = "room";
+  room.textContent = lesson[4] === "—"
+    ? "Каб. —"
+    : "Каб. " + lesson[4];
+
+  right.append(time, room);
+  item.append(info, right);
+
+  return item;
+}
+
+function render() {
+  const now = getTime();
+  const currentMinutes = now.hour * 60 + now.minute;
+
+  document.getElementById("clock").textContent = now.time;
+
+  const app = document.getElementById("app");
+  const list = document.getElementById("lessons");
+  const status = document.getElementById("status");
+
+  list.innerHTML = "";
+  status.textContent = "";
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const ratio = width / height;
+
+  app.className = "";
+
+  let mode;
+
+  if (ratio > 1.5) {
+    mode = "medium";
+  } else if (Math.min(width, height) < 210) {
+    mode = "small";
+  } else {
+    mode = "large";
+  }
+
+  app.classList.add(mode);
+
+  if (now.day > 4) {
+    document.getElementById("day").textContent = "Выходной";
+
+    const message = document.createElement("div");
+    message.className = "message";
+    message.textContent = "Сегодня больше ничего нет.";
+    list.append(message);
+
+    status.textContent = "Следующий учебный день - понедельник";
+    return;
+  }
+
+  document.getElementById("day").textContent = DAYS[now.day];
+
+  const lessons = SCHEDULE[now.day];
+
+  const states = lessons.map(lesson =>
+    getState(lesson, currentMinutes)
+  );
+
+  const currentIndex = states.indexOf("current");
+  const nextIndex = states.indexOf("next");
+
+  let selectedIndex = currentIndex !== -1
+    ? currentIndex
+    : nextIndex;
+
+  if (selectedIndex === -1) {
+    const message = document.createElement("div");
+    message.className = "message";
+    message.textContent = "Уроки на сегодня закончились.";
+    list.append(message);
+    return;
+  }
+
+  let visibleLessons;
+
+  if (mode === "small") {
+    visibleLessons = [selectedIndex];
+  } else if (mode === "medium") {
+    visibleLessons = lessons
+      .map((_, index) => index)
+      .filter(index => index >= selectedIndex)
+      .slice(0, 3);
+  } else {
+    visibleLessons = lessons.map((_, index) => index);
+  }
+
+  for (const index of visibleLessons) {
+    const state = states[index];
+    list.append(makeLesson(lessons[index], state));
+  }
+
+  if (currentIndex !== -1) {
+    status.textContent = "● Сейчас идёт урок";
+  } else {
+    status.textContent = "Следующий урок";
+  }
+}
+
+try {
+  render();
+  Kadr.ready();
+} catch (error) {
+  console.error(error);
+  Kadr.fail(String(error));
+}
+</script>
+</body>
+</html>
