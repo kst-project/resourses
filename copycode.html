@@ -1,1 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Установка</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #111;
+    min-height: 100vh;
+    padding: 30px 16px;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .icon-frame {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+  }
+
+  .icon-frame img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: background 0.15s;
+  }
+
+  .btn-primary {
+    background: #111;
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: #333; }
+
+  .btn-secondary {
+    background: #fff;
+    color: #111;
+    border: 1px solid #d0d0d0;
+  }
+
+  .btn-secondary:hover { background: #f0f0f0; }
+
+  .btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-top: 16px;
+    background: #000;
+  }
+
+  .video-wrapper iframe,
+  .video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- iOS -->
+    <section class="section">
+      <div class="section-header">
+        <div class="icon-frame">
+          <img src="https://raw.githubusercontent.com/kst-project/resourses/refs/heads/main/Resourses/apple.png" alt="iOS">
+        </div>
+        <h2>iOS</h2>
+      </div>
+
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/scriptable/id1405459188" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Скачать Scriptable
+      </a>
+
+      <a class="btn btn-secondary" href="https://raw.githubusercontent.com/kst-project/resourses/refs/heads/main/Resourses/iOS.scriptable" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Скачать iOS скрипт
+      </a>
+
+      <div class="video-wrapper">
+        <!-- <iframe src="ССЫЛКА_НА_ВИДЕО" allowfullscreen></iframe> -->
+      </div>
+    </section>
+
+    <!-- Android -->
+    <section class="section">
+      <div class="section-header">
+        <div class="icon-frame">
+          <img src="https://raw.githubusercontent.com/kst-project/resourses/refs/heads/main/Resourses/android.png" alt="Android">
+        </div>
+        <h2>Android</h2>
+      </div>
+
+      <a class="btn btn-primary" href="https://github.com/TheBifel/Kadr/releases/download/v1.1.0/Kadr-1.1.0-debug.apk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Скачать APK
+      </a>
+
+      <a class="btn btn-secondary" href="https://raw.githubusercontent.com/kst-project/resourses/refs/heads/main/Resourses/android.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Скачать Android скрипт
+      </a>
+
+      <div class="video-wrapper">
+        <!-- <iframe src="ССЫЛКА_НА_ВИДЕО" allowfullscreen></iframe> -->
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
